@@ -1,0 +1,66 @@
+Завдання 1. Ієрархія каталогів Linux
+Кореневий каталог /:
+
+Bash
+cd /
+ls
+Каталог конфігурацій /etc:
+
+Bash
+cd /etc
+ls
+Список користувачів у /home:
+
+Bash
+ls /home 
+
+
+Завдання 2. Файли, каталоги та посилання
+Послідовність команд для роботи з файловою структурою:
+
+Bash
+# Створення каталогу та файлу
+mkdir ~/lab2
+cd ~/lab2
+echo "Hello Linux" > file.txt
+
+# Копіювання та перейменування
+cp file.txt file_copy.txt
+mv file_copy.txt renamed_file.txt
+
+# Робота з посиланнями
+ln file.txt hard_link.txt
+ln -s file.txt soft_link.txt
+
+# Пошук файлу за ім'ям
+find /home -name "file.txt"
+Результат пошуку: /home/user/lab2/file.txt
+
+
+
+Завдання 3. Права доступу
+Операції з атрибутами файлів:
+
+Перегляд прав: ls -l file.txt
+
+Тільки читання (для всіх): chmod 444 file.txt
+
+Надати власнику право на запис: chmod u+w file.txt
+
+Перегляд umask: umask
+
+Встановлення нового umask: umask 022
+
+
+
+Завдання 4. Користувачі
+Створення користувача та керування правами (виконується з sudo):
+
+Створити користувача: sudo useradd -m trainee
+
+Додати до sudo-групи: sudo usermod -aG sudo trainee
+
+Перевірка існування: grep "trainee" /etc/passwd
+
+Приклад результату:
+trainee:x:1001:1001::/home/trainee:/bin/bash
